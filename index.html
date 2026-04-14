@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David | 3D Developer Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Import maps polyfill for older browsers -->
+    <script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.154.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.154.0/examples/jsm/"
+        }
+      }
+    </script>
+</head>
+<body>
+
+    <!-- 3D Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- UI Overlay -->
+    <main class="ui-layer">
+        
+        <header class="hero" data-color="#ffaa00">
+            <h1 class="glitch-text" data-text="Hola, soy David.">Hola, soy David.</h1>
+            <h2 class="subtitle">Harder, Better, Faster, Stronger Developer</h2>
+            <p class="description">
+                Diseñando experiencias inmersivas que combinan modelos 3D con código interactivo avanzado. Explorando la frontera entre la electrónica clásica y el desarrollo web moderno.
+            </p>
+            <div class="actions">
+                <a href="#proyectos" class="btn primary">Ver Proyectos</a>
+                <a href="#contacto" class="btn secondary">Contactar</a>
+            </div>
+        </header>
+
+        <section id="proyectos" class="projects-section">
+            <!-- Project 1 -->
+            <div class="project-container" data-color="#ffaa00" style="--project-color: #ffaa00;">
+                <div class="project-card glass">
+                    <div class="project-info">
+                        <h4>Random Access Modules</h4>
+                        <p>Arquitectura modular sin límites para sistemas distribuidos. (Parodia de Random Access Memories).</p>
+                        <span class="tech-tag">Microservicios</span>
+                        <span class="tech-tag">Go</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 2 -->
+            <div class="project-container" data-color="#c0c0c0" style="--project-color: #c0c0c0;">
+                <div class="project-card glass right-card">
+                    <div class="project-info">
+                        <h4>Disk-Overy</h4>
+                        <p>Una plataforma de descubrimiento de almacenamiento descentralizado. (Parodia de Discovery).</p>
+                        <span class="tech-tag">IPFS</span>
+                        <span class="tech-tag">React</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-container" data-color="#ff2a2a" style="--project-color: #ff2a2a;">
+                <div class="project-card glass">
+                    <div class="project-info">
+                        <h4>Human Error All</h4>
+                        <p>Herramienta automatizada de detección de bugs en tiempo real. (Parodia de Human After All).</p>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Machine Learning</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-container" data-color="#00eeff" style="--project-color: #00eeff;">
+                <div class="project-card glass right-card">
+                    <div class="project-info">
+                        <h4>Home-Work</h4>
+                        <p>Sistema inteligente de domótica para el teletrabajo. (Parodia de Homework).</p>
+                        <span class="tech-tag">IoT</span>
+                        <span class="tech-tag">Node.js</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Cursor customizado opcional para añadir al efecto premium -->
+    <div class="custom-cursor"></div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>

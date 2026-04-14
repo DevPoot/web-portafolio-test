@@ -1,0 +1,230 @@
+:root {
+    --bg-color: #050505;
+    --text-primary: #ffffff;
+    --text-secondary: #c0c0c0;
+    --accent-color: #ffaa00; /* Se actualiza dinámicamente */
+    --accent-glow: rgba(255, 170, 0, 0.6); 
+    --glass-bg: rgba(255, 170, 0, 0.05); 
+    --glass-border: rgba(255, 170, 0, 0.15); 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none; /* Custom cursor */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* 3D Canvas Background */
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none; /* Let clicks pass through to the canvas from JS if needed, but UI is on top */
+}
+
+/* UI Layer overlay */
+.ui-layer {
+    position: relative;
+    z-index: 10;
+    pointer-events: none; /* Let container be transparent to mouse */
+    display: flex;
+    flex-direction: column;
+    padding: 5vw 10vw;
+}
+
+/* Re-enable pointer events for actual readable/clickable content */
+.hero, .projects-section {
+    pointer-events: auto;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 800px;
+}
+
+.glitch-text {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    position: relative;
+    background: linear-gradient(to right, var(--text-primary), var(--accent-color)); 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 40px var(--accent-glow);
+}
+
+.subtitle {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: var(--accent-color);
+    margin-bottom: 2rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    max-width: 600px;
+}
+
+.actions {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.btn {
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn.primary {
+    background: var(--text-primary);
+    color: var(--bg-color);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.btn.primary:hover {
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+}
+
+.btn.secondary:hover {
+    background: var(--glass-bg);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 20px var(--accent-glow);
+    transform: translateY(-2px);
+}
+
+/* Projects Section */
+.projects-section {
+    width: 100%;
+}
+
+.project-container {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    /* Alternar la alineación la pondremos con clases especiales si quisiéramos */
+}
+
+.projects-grid {
+    display: none; /* No longer using grid */
+}
+
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--project-color, var(--glass-border));
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 450px;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5), inset 0 0 15px rgba(var(--project-color), 0.1);
+}
+
+.right-card {
+    /* Mover a la derecha del contenedor para alternar diseños */
+    margin-left: auto;
+}
+
+.glass:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--accent-glow) inset;
+    border-color: var(--accent-color);
+}
+
+.project-info h4 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--project-color, #fff); /* El color del planeta */
+    text-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.project-info p {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.tech-tag {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    background: rgba(255, 170, 0, 0.2);
+    border: 1px solid rgba(255, 42, 42, 0.5);
+    border-radius: 50px;
+    font-size: 0.75rem;
+    color: #fff;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Custom Cursor (Ship Light Overlay) */
+.custom-cursor {
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(0, 170, 255, 0.4) 0%, rgba(0, 170, 255, 0) 65%);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: screen; /* Genera iluminación en los elementos HTML */
+    transition: width 0.3s, height 0.3s;
+}
+
+/* Animations */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+@media (max-width: 768px) {
+    .ui-layer {
+        padding: 5vw;
+    }
+}
